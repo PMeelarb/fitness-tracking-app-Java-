@@ -50,5 +50,5 @@ index.html, script.js   Main app: schedules, templates, Firebase sync
 login.html, login.js    Login and registration pages
 register.html, forgot.html
 style.css
-*.png, *.jpg            Body-part icons and exercise images
+images/                 All images (logo, body-part icons, exercise photos)
 ```

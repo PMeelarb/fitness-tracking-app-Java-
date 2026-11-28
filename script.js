@@ -591,7 +591,17 @@ function removeTempExercise(index) {
 // 8. Universal Modal & Data (Admin Update)
 // ==========================================
 let currentMuscleList = []; 
-let currentSlideIndex = 0; 
+let currentSlideIndex = 0;
+
+// รูปทั้งหมดอยู่ใน images/
+// img เป็นชื่อไฟล์ -> เติมโฟลเดอร์ให้, เป็น URL หรือ path อยู่แล้ว -> ใช้ตามเดิม
+const EXERCISE_IMG_DIR = "images/";
+function exerciseImgSrc(img) {
+    if (!img) return "";
+    const value = String(img).trim();
+    if (value.includes("/") || value.includes(":")) return value;
+    return EXERCISE_IMG_DIR + value.replace(/\s+(\.[a-z0-9]+)$/i, "$1");
+}
 
 // ✅ เปลี่ยนจาก const เป็น let เพื่อให้เพิ่มข้อมูลได้
 let muscleData = {
@@ -608,19 +618,19 @@ let muscleData = {
     ]},
     abs: { title: "เลือกท่าท้อง (Abs)", exercises: [
         { name: "Abdominal curl", img: "abdominal curl.jpg" }, 
-        { name: "Side abdominal", img: "side abdominal .jpg" }
+        { name: "Side abdominal", img: "side abdominal.jpg" }
     ]},
     back: { title: "เลือกท่าหลัง (Back)", exercises: [
-        { name: "Lat Pulldown", img: "Lat Pulldown.jpg" }, 
+        { name: "Lat Pulldown", img: "lat pulldown.jpg" }, 
         { name: "Chest Support Row", img: "Chest support row.jpg" }
     ]},
     biceps: { title: "เลือกท่าหน้าแขน (Biceps)", exercises: [
         { name: "Dumbell Curl", img: "dumbell curl.jpg" }, 
-        { name: "Hammer Curl", img: "Hammer Curl.jpg" }, 
+        { name: "Hammer Curl", img: "Hammer curl.jpg" }, 
         { name: "Pressure Curl", img: "pressure curl.jpg" }
     ]},
     legs: { title: "เลือกท่าขา (Legs)", exercises: [
-        { name: "Leg Press", img: "Leg Press.jpg" }, 
+        { name: "Leg Press", img: "leg press.jpg" }, 
         { name: "Hip Abduction", img: "Inner Thigh Adductor.jpg" }, 
         { name: "Hip Adduction", img: "leg adduction.jpg" }, 
         { name: "Leg Curl", img: "leg curl.jpg" }, 
@@ -628,13 +638,13 @@ let muscleData = {
     ]},
     calves: { title: "เลือกท่าน่อง (Calves)", exercises: [
         { name: "Calf Raise", img: "Calf raise.jpg" }, 
-        { name: "Seated Calf Raise", img: "Seated Calf Raise.jpg" }
+        { name: "Seated Calf Raise", img: "Seated calf raise.jpg" }
     ]},
     cardio: { title: "เลือกคาร์ดิโอ (Cardio)", exercises: [
         { name: "Stair Master", img: "Stair Master.jpg" }, 
         { name: "Cycling", img: "Cycling.jpg" }, 
         { name: "Elliptical", img: "Elliptical.jpg" }, 
-        { name: "Walking", img: "Walking .jpg" }, 
+        { name: "Walking", img: "Walking.jpg" }, 
         { name: "Seated Cycling", img: "Seated Cycling.jpg" }
     ]}
 };
@@ -685,7 +695,7 @@ function initSystemData() {
                         if (isAdmin && adminList) {
                             adminList.innerHTML += `
                                 <div style="background:#444; padding:10px; border-radius:5px; position:relative; border:1px solid #555;">
-                                    <img src="${exData.img}" style="width:100%; height:80px; object-fit:cover; border-radius:5px; background:#000;" onerror="this.src='https://placehold.co/100?text=Error'">
+                                    <img src="${exerciseImgSrc(exData.img)}" style="width:100%; height:80px; object-fit:cover; border-radius:5px; background:#000;" onerror="this.src='https://placehold.co/100?text=Error'">
                                     <div style="font-size:0.8rem; margin-top:5px; color:#fff;">${exData.name}</div>
                                     <div style="font-size:0.7rem; color:#aaa;">หมวด: ${groupKey}</div>
                                     
@@ -784,7 +794,7 @@ function renderCurrentSlide(typeCheck) {
     }
 
     const ex = currentMuscleList[currentSlideIndex];
-    const imgSrc = ex.img;
+    const imgSrc = exerciseImgSrc(ex.img);
     let inputsHtml = "";
 
     const isCardio = (typeCheck === 'cardio');
