@@ -1,0 +1,11 @@
+# Compiled Java classes
+*.class
+
+# Runtime data
+schedule_data.txt
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
